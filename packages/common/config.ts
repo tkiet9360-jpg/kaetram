@@ -90,6 +90,10 @@ if (process.env.PORT) {
 	let renderPort = Number(process.env.PORT);
 
 	if (Number.isInteger(renderPort) && renderPort > 0) config.port = renderPort;
+
+	// Render injects PORT at runtime. Bind publicly so its port scanner can detect the service.
+	config.host = '0.0.0.0';
+	config.regionCache = false;
 }
 
 // Render web services must bind to the public interface. Disable the one-time
