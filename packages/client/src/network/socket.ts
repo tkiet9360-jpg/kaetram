@@ -41,16 +41,17 @@ export default class Socket {
 	}
 
 	/**
-	 * Creates a websocket connection to the server.
+	 * Creates a Socket.IO connection to the game server.
 	 */
 
 	public async connect(server?: SerializedServer): Promise<void> {
 		let { host, port } = server || (await this.getServer()) || this.config,
-			url = this.config.ssl ? `wss://${host}` : `ws://${host}:${port}`;
+			url = this.config.ssl ? `https://${host}` : `http://${host}:${port}`;
 
-		// Create a SocketIO connection with the url generated.
+		// Start with HTTP(S) polling and allow Socket.IO to upgrade to WebSocket.
+		// This is more compatible with reverse proxies such as Render's edge proxy.
 		this.connection = io(url, {
-			transports: ['websocket'],
+			transports: ['polling', 'websocket'],
 			forceNew: true,
 			reconnection: false
 		});
@@ -80,7 +81,7 @@ export default class Socket {
 
 	/**
 	 * Parses a JSON string and passes the data onto the respective handlers
-	 * @param message JSON string information to be parsed.
+	 * @param message JSON string to be parsed.
 	 */
 
 	private receive(message: string): void {
