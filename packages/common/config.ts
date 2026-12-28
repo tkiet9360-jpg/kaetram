@@ -98,12 +98,6 @@ if (process.env.RENDER_SERVICE_ID || process.env.RENDER) {
 	config.host = '0.0.0.0';
 	config.regionCache = false;
 }
-if (process.env.PORT) {
-	let renderPort = Number(process.env.PORT);
-
-	if (Number.isInteger(renderPort) && renderPort > 0) config.port = renderPort;
-}
-
 config.hubHost = config.hubHost || config.host;
 
 if (NODE_ENV === 'e2e' && !config.mongodbDatabase.includes('e2e')) {
