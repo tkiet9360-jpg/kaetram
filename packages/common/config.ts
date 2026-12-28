@@ -85,6 +85,13 @@ for (let key in envConfig) {
 	config[camelCaseKey] = envConfig[key] as never;
 }
 
+// Render provides PORT at runtime; prefer it over the repository default.
+if (process.env.PORT) {
+	let renderPort = Number(process.env.PORT);
+
+	if (Number.isInteger(renderPort) && renderPort > 0) config.port = renderPort;
+}
+
 config.hubHost = config.hubHost || config.host;
 
 if (NODE_ENV === 'e2e' && !config.mongodbDatabase.includes('e2e')) {
