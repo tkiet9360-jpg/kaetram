@@ -92,6 +92,18 @@ if (process.env.PORT) {
 	if (Number.isInteger(renderPort) && renderPort > 0) config.port = renderPort;
 }
 
+// Render web services must bind to the public interface. Disable the one-time
+// region-cache build on ephemeral instances so startup does not block port detection.
+if (process.env.RENDER_SERVICE_ID || process.env.RENDER) {
+	config.host = '0.0.0.0';
+	config.regionCache = false;
+}
+if (process.env.PORT) {
+	let renderPort = Number(process.env.PORT);
+
+	if (Number.isInteger(renderPort) && renderPort > 0) config.port = renderPort;
+}
+
 config.hubHost = config.hubHost || config.host;
 
 if (NODE_ENV === 'e2e' && !config.mongodbDatabase.includes('e2e')) {
